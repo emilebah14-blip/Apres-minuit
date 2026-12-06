@@ -1890,6 +1890,271 @@ button.galerie__miniature:hover,
   margin-top: 8px;
 }
 
+/* ===== Contact ===== */
+.contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__principal {
+  flex: 7;
+  padding: clamp(28px, 4vw, 56px);
+  background: var(--creme-2);
+  border: 1px solid var(--bordure-claire);
+  color: var(--encre);
+}
+
+.contact__infos {
+  flex: 4;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--noir);
+  color: var(--texte-clair);
+}
+
+@media (min-width: 1020px) {
+  .contact {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.contact__titre {
+  margin-bottom: 28px;
+  font-size: clamp(30px, 3vw, 38px);
+}
+
+/* Formulaire */
+.formulaire__ligne {
+  display: grid;
+  gap: 0 24px;
+}
+
+@media (min-width: 700px) {
+  .formulaire__ligne {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.champ {
+  margin-bottom: 24px;
+}
+
+.champ__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--encre);
+}
+
+.obligatoire {
+  color: var(--rouge);
+}
+
+/* Bordure #8C827B : contraste ≥ 3:1 sur fond clair (WCAG 1.4.11) */
+.champ__saisie {
+  display: block;
+  width: 100%;
+  min-height: var(--hauteur-bouton);
+  padding: 13px 16px;
+  border: 1px solid #8C827B;
+  border-radius: 0;
+  background: var(--creme-2);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--encre);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.champ__saisie::placeholder {
+  color: #7A726C;
+}
+
+.champ__saisie:hover {
+  border-color: var(--encre);
+}
+
+.champ__saisie:focus {
+  outline: 2px solid var(--rouge);
+  outline-offset: 1px;
+  border-color: var(--rouge);
+}
+
+textarea.champ__saisie {
+  min-height: 160px;
+  resize: vertical;
+}
+
+select.champ__saisie {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B1E2D' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+}
+
+/* Champ en erreur : bordure rouge renforcée */
+.champ__saisie[aria-invalid="true"] {
+  border-color: var(--rouge);
+  box-shadow: inset 0 0 0 1px var(--rouge);
+}
+
+.champ__erreur {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rouge);
+}
+
+.champ__erreur:empty {
+  display: none;
+}
+
+.champ__erreur::before {
+  content: "! ";
+  font-weight: 600;
+}
+
+/* Case à cocher du consentement */
+.champ--case {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  align-items: start;
+}
+
+.champ--case label {
+  padding-top: 1px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--texte-gris);
+}
+
+.champ--case .champ__erreur {
+  grid-column: 1 / -1;
+}
+
+.case {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--rouge);
+  cursor: pointer;
+}
+
+.case[aria-invalid="true"] {
+  outline: 2px solid var(--rouge);
+  outline-offset: 2px;
+}
+
+.formulaire__envoi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 8px;
+}
+
+/* État « envoi » */
+.formulaire.est-en-envoi .btn {
+  opacity: .7;
+}
+
+.formulaire.est-en-envoi .champ__saisie {
+  opacity: .7;
+}
+
+/* Bandeau d'alerte */
+.alerte:not(:empty) {
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  border: 1px solid rgba(139, 30, 45, .4);
+  border-left: 3px solid var(--rouge);
+  background: rgba(139, 30, 45, .06);
+  font-size: 15px;
+  color: var(--encre);
+}
+
+.alerte:focus {
+  outline: none;
+}
+
+/* État « envoyé » */
+.confirmation {
+  padding: clamp(24px, 5vw, 64px) 0;
+  text-align: center;
+}
+
+.confirmation:focus {
+  outline: none;
+}
+
+.confirmation__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 24px;
+  border: 1px solid var(--rouge);
+  border-radius: 50%;
+  color: var(--rouge);
+}
+
+.confirmation__icone svg {
+  width: 32px;
+  height: 32px;
+}
+
+.confirmation__titre {
+  margin-bottom: 12px;
+  font-size: clamp(34px, 3.4vw, 44px);
+}
+
+.confirmation p {
+  max-width: 28em;
+  margin: 0 auto 32px;
+  color: var(--texte-gris);
+}
+
+/* Coordonnées */
+.coordonnees > div {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--bordure-sombre);
+}
+
+.coordonnees > div:first-child {
+  border-top: 1px solid var(--bordure-sombre);
+}
+
+.coordonnees dt {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.coordonnees dd {
+  color: var(--texte-clair);
+}
+
+.contact__whatsapp {
+  width: 100%;
+  margin-top: 32px;
+}
+
+.contact__numero {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--gris);
+}
+
 /* --------------------------------------------------------------------------
    8. Préférences de mouvement : toutes les animations sont désactivées
    -------------------------------------------------------------------------- */
