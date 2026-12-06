@@ -1,0 +1,62 @@
+{
+  "source": "Maquette APRÈS MINUIT — Claude Design",
+  "note": "Légendes et textes alternatifs repris tels quels de la maquette. Les deux largeurs (320w / 640w) sont destinées à l'attribut srcset.",
+  "illustrations": [
+    {
+      "id": "ill-01",
+      "legende": "Ill. 01 · Rituel thé & miel",
+      "description": "Tasse d'infusion, miel et coffret APRÈS MINUIT sur plateau bois.",
+      "alt": "Plateau en bois avec une tasse d'infusion, une coupelle de miel et un coffret d'infusion APRÈS MINUIT.",
+      "usage": "Accueil — visuel du hero",
+      "src": "assets/img/illustrations/ill-01-rituel-the-miel-640.webp",
+      "srcset": "assets/img/illustrations/ill-01-rituel-the-miel-320.webp 320w, assets/img/illustrations/ill-01-rituel-the-miel-640.webp 640w",
+      "ratio": "5 / 4"
+    },
+    {
+      "id": "ill-02",
+      "legende": "Ill. 02 · Ambiance orchidée",
+      "description": "Orchidée, fleurs séchées et plateau noir : l'univers à la maison.",
+      "alt": "Orchidée rose, bocal de fleurs séchées et petit pot décoré sur un plateau noir, table en bois.",
+      "usage": "Accueil — section « Conseils & bien-être »",
+      "src": "assets/img/illustrations/ill-02-ambiance-orchidee-640.webp",
+      "srcset": "assets/img/illustrations/ill-02-ambiance-orchidee-320.webp 320w, assets/img/illustrations/ill-02-ambiance-orchidee-640.webp 640w",
+      "ratio": "4 / 5"
+    },
+    {
+      "id": "ill-03",
+      "legende": "Ill. 03 · Infusion Rose",
+      "description": "Une infusion florale en sachets, à savourer le soir venu.",
+      "alt": "Coffret d'infusion APRÈS MINUIT « Rose », sachets de fleurs séchées et pétales roses sur un tapis clair.",
+      "usage": "Catégorie Infusions et produit « Infusion Rose »",
+      "src": "assets/img/illustrations/ill-03-infusion-rose-640.webp",
+      "srcset": "assets/img/illustrations/ill-03-infusion-rose-320.webp 320w, assets/img/illustrations/ill-03-infusion-rose-640.webp 640w",
+      "ratio": "4 / 5"
+    },
+    {
+      "id": "ill-04",
+      "legende": "Ill. 04 · Flacon en lumière",
+      "description": "Flacon aux racines et raisins, planche bois, lumière naturelle.",
+      "alt": "Flacon garni de racines et de raisins, posé sur une planche en bois baignée de soleil.",
+      "usage": "Accueil — section « La marque »",
+      "src": "assets/img/illustrations/ill-04-flacon-en-lumiere-640.webp",
+      "srcset": "assets/img/illustrations/ill-04-flacon-en-lumiere-320.webp 320w, assets/img/illustrations/ill-04-flacon-en-lumiere-640.webp 640w",
+      "ratio": "5 / 6"
+    },
+    {
+      "id": "ill-05",
+      "legende": "Ill. 05 · Flacon aux racines",
+      "description": "Une préparation aux racines et aux fruits, présentée en flacon.",
+      "alt": "Flacon garni de racines et de raisins, vu de dessus sur une planche en bois entourée de raisins et de feuillage.",
+      "usage": "Catégorie Boissons et produit « Flacon aux racines »",
+      "src": "assets/img/illustrations/ill-05-flacon-aux-racines-640.webp",
+      "srcset": "assets/img/illustrations/ill-05-flacon-aux-racines-320.webp 320w, assets/img/illustrations/ill-05-flacon-aux-racines-640.webp 640w",
+      "ratio": "4 / 5"
+    }
+  ],
+  "logo": {
+    "alt": "Logo APRÈS MINUIT",
+    "original": "assets/img/logo/apres-minuit-logo.png",
+    "web": "assets/img/logo/apres-minuit-logo.webp",
+    "usage": "Pastille ronde de l'en-tête et du pied de page (46 px)"
+  }
+}
