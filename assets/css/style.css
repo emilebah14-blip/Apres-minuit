@@ -701,6 +701,9 @@ h3 em {
 
 /* ----- Fil d'Ariane ----- */
 .fil-ariane ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
@@ -1545,6 +1548,110 @@ a.reseau:hover {
     width: 100%;
     margin-left: 0;
   }
+}
+
+/* ===== Fiche produit ===== */
+.section--fiche {
+  padding-top: clamp(24px, 3vw, 40px);
+}
+
+.fiche {
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: clamp(16px, 2vw, 28px);
+}
+
+@media (min-width: 900px) {
+  .fiche {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .fiche__galerie {
+    position: sticky;
+    top: calc(var(--hauteur-header) + 24px);
+  }
+}
+
+.galerie__miniatures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.galerie__miniature {
+  padding: 0;
+  border: 1px solid var(--bordure);
+  background: none;
+  transition: border-color var(--transition);
+}
+
+.galerie__miniature .visuel__libelle {
+  padding: 4px;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+button.galerie__miniature:hover,
+.galerie__miniature[aria-current="true"] {
+  border-color: var(--accent);
+}
+
+.fiche__titre {
+  margin: 12px 0 24px;
+  font-size: clamp(40px, 4.6vw, 64px);
+}
+
+.fiche__blocs {
+  margin-top: 36px;
+}
+
+.fiche__bloc {
+  padding-block: 22px;
+  border-top: 1px solid var(--bordure);
+}
+
+.fiche__bloc-titre {
+  margin-bottom: 8px;
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.fiche__bloc p {
+  color: var(--texte-doux);
+}
+
+.fiche__bloc.encadre {
+  margin-top: 8px;
+}
+
+.fiche__actions {
+  margin-top: 32px;
+}
+
+.fiche__mention {
+  margin-top: 20px;
+  font-style: italic;
+}
+
+/* Produit introuvable */
+.fiche--introuvable {
+  display: block;
+  max-width: 640px;
+  padding-block: clamp(32px, 6vw, 80px);
+}
+
+.fiche--introuvable .btn {
+  margin-top: 32px;
+}
+
+.galerie__miniature.visuel--vide::before {
+  inset: 6px;
 }
 
 /* --------------------------------------------------------------------------

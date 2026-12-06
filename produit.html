@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche produit | APRÈS MINUIT</title>
+  <meta name="description" content="Fiche produit APRÈS MINUIT : description, composition, origine, conseils d'utilisation et précautions.">
+  <link rel="canonical" href="https://www.domaine-a-definir.ci/produit.html">
+  <meta name="theme-color" content="#0B0607">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="APRÈS MINUIT">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Fiche produit | APRÈS MINUIT">
+  <meta property="og:description" content="Fiche produit APRÈS MINUIT : description, composition, origine, conseils d'utilisation et précautions.">
+  <meta property="og:url" content="https://www.domaine-a-definir.ci/produit.html">
+  <meta property="og:image" content="https://www.domaine-a-definir.ci/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices : chargement non bloquant, affichage immédiat (display=swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Pinyon+Script&display=swap"></noscript>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/produits.js" defer></script>
+  <script src="assets/js/produit.js" defer></script>
+</head>
+<body data-page="produits">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête injecté par main.js ; version minimale sans JavaScript -->
+  <div data-composant="entete">
+    <noscript>
+      <header class="entete-noscript">
+        <div class="container">
+          <a class="logo" href="index.html">APRÈS minuit</a>
+          <nav aria-label="Navigation principale">
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="univers.html">Notre univers</a></li>
+              <li><a href="produits.html" aria-current="page">Nos produits</a></li>
+              <li><a href="conseils.html">Conseils</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </noscript>
+  </div>
+
+  <main id="contenu" tabindex="-1">
+
+    <section class="section section--fiche theme-creme" aria-labelledby="titre-page">
+      <div class="container">
+        <nav class="fil-ariane" aria-label="Fil d'Ariane">
+          <ol id="fil-ariane">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produits.html">Nos produits</a></li>
+            <li><span aria-current="page">Fiche produit</span></li>
+          </ol>
+        </nav>
+
+        <div class="fiche" id="fiche">
+          <!-- Galerie : image principale + miniatures -->
+          <div class="fiche__galerie galerie" id="galerie">
+            <div class="visuel visuel--vide ratio-4-5"><span class="visuel__libelle">Photo produit à venir</span></div>
+          </div>
+
+          <!-- Informations produit -->
+          <div class="fiche__infos">
+            <p class="carte__categorie" id="fiche-categorie"></p>
+            <h1 id="titre-page" class="fiche__titre">Fiche produit</h1>
+            <div class="fiche__description texte" id="fiche-description">
+              <noscript><p>Activez JavaScript pour afficher la fiche, ou <a class="lien-texte" href="produits.html">revenez au catalogue</a>.</p></noscript>
+            </div>
+
+            <div class="fiche__blocs" id="fiche-blocs"></div>
+
+            <div class="groupe-boutons fiche__actions" id="fiche-actions" hidden>
+              <a class="btn btn--rouge" id="fiche-demande" href="contact.html">Demander des informations</a>
+              <a class="btn btn--contour-rouge" id="fiche-whatsapp" href="contact.html#coordonnees" data-whatsapp="Bonjour APRÈS MINUIT,">Écrire sur WhatsApp</a>
+            </div>
+            <p class="mention fiche__mention">Aucun prix ni achat en ligne&nbsp;: contactez-nous pour toute information sur ce produit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produits similaires -->
+    <section class="section theme-sable" aria-labelledby="similaires-titre" id="section-similaires" hidden>
+      <div class="container">
+        <div class="entete-section">
+          <div class="entete-section__texte">
+            <p class="surtitre">Dans la même veine</p>
+            <h2 id="similaires-titre" class="titre-section">Produits <em>similaires</em></h2>
+          </div>
+          <a class="lien-fleche" href="produits.html">Voir tous les produits</a>
+        </div>
+        <div class="grille-cartes" id="similaires"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page injecté par main.js ; version minimale sans JavaScript -->
+  <div data-composant="pied">
+    <noscript>
+      <footer class="entete-noscript">
+        <div class="container">
+          <p>© APRÈS MINUIT</p>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+      </footer>
+    </noscript>
+  </div>
+</body>
+</html>
