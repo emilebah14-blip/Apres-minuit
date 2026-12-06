@@ -62,5 +62,53 @@ window.AM_DATA = {
     { libelle: 'Questions fréquentes', url: 'faq.html' },
     { libelle: 'Mentions légales', url: 'mentions-legales.html' },
     { libelle: 'Politique de confidentialité', url: 'confidentialite.html' }
+  ],
+
+  /* ----- Catégories de produits (identifiants utilisés dans ?cat=) ----- */
+  categories: [
+    { id: 'infusions', nom: 'Infusions', singulier: 'Infusion' },
+    { id: 'huiles', nom: 'Huiles', singulier: 'Huile' },
+    { id: 'miels', nom: 'Miels', singulier: 'Miel' },
+    { id: 'boissons', nom: 'Boissons', singulier: 'Boisson' }
+  ],
+
+  /*
+    Précautions affichées sur une fiche produit tant que le champ
+    `precautions` du produit n'est pas renseigné.
+    TEXTE PROVISOIRE : à faire valider par la marque.
+  */
+  precautionsGenerales: 'Texte provisoire à valider : en cas de grossesse, d\'allaitement, de traitement médical ou d\'allergie connue, demandez l\'avis d\'un professionnel de santé avant utilisation. Conserver hors de portée des enfants.',
+
+  /*
+    ----- Produits -----
+    Modèle d'un produit :
+    {
+      id: 'identifiant-unique',          // utilisé dans produit.html?id=…
+      categorie: 'infusions',            // id d'une catégorie ci-dessus
+      nom: '[Nom du produit]',
+      descriptionCourte: null,           // 1 à 2 phrases (cartes)
+      descriptionLongue: null,           // texte de la fiche produit
+      composition: null,
+      origine: null,
+      conseils: null,                    // conseils d'utilisation
+      precautions: null,                 // sinon precautionsGenerales
+      images: [],                        // [{ src: 'assets/img/produits/x.jpg', alt: '…', largeur: 800, hauteur: 1000 }]
+      misEnAvant: false                  // true = affiché sur l'accueil
+    }
+    Aucun prix : le site sert uniquement à la découverte.
+  */
+  produits: [
+    { id: 'infusion-01', categorie: 'infusions', nom: '[Nom de l\'infusion 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: true },
+    { id: 'infusion-02', categorie: 'infusions', nom: '[Nom de l\'infusion 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'infusion-03', categorie: 'infusions', nom: '[Nom de l\'infusion 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'huile-01', categorie: 'huiles', nom: '[Nom de l\'huile 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: true },
+    { id: 'huile-02', categorie: 'huiles', nom: '[Nom de l\'huile 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'huile-03', categorie: 'huiles', nom: '[Nom de l\'huile 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'miel-01', categorie: 'miels', nom: '[Nom du miel 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: true },
+    { id: 'miel-02', categorie: 'miels', nom: '[Nom du miel 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'miel-03', categorie: 'miels', nom: '[Nom du miel 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'boisson-01', categorie: 'boissons', nom: '[Nom de la boisson 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'boisson-02', categorie: 'boissons', nom: '[Nom de la boisson 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'boisson-03', categorie: 'boissons', nom: '[Nom de la boisson 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false }
   ]
 };

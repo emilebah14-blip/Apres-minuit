@@ -649,6 +649,15 @@ h3 em {
 }
 
 /* Toute la carte est cliquable grâce au pseudo-élément du lien principal */
+.carte__lien-principal {
+  text-decoration: none;
+  color: inherit;
+}
+
+.carte:hover .carte__titre .carte__lien-principal {
+  color: var(--accent);
+}
+
 .carte__lien-principal::after {
   content: "";
   position: absolute;
@@ -1294,6 +1303,193 @@ a.reseau:hover {
 
 .site-footer__legal a:hover {
   color: var(--or);
+}
+
+/* --------------------------------------------------------------------------
+   7. Pages
+   -------------------------------------------------------------------------- */
+
+/* ===== Accueil ===== */
+
+/* Hero plein écran */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: calc(var(--hauteur-header) + 40px) 72px;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 15%, rgba(69, 16, 24, .55), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgba(69, 16, 24, .35), transparent 70%),
+    var(--noir);
+  color: var(--texte);
+}
+
+.hero__motif {
+  position: absolute;
+  top: 50%;
+  right: -28%;
+  width: min(980px, 140vw);
+  color: var(--or);
+  opacity: .16;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero__grille {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero__titre {
+  font-size: clamp(52px, 7.6vw, 108px);
+  font-weight: 500;
+  line-height: .98;
+}
+
+.hero .accroche {
+  margin: 28px 0 40px;
+}
+
+@media (min-width: 1020px) {
+  .hero {
+    min-height: 820px;
+    padding-bottom: 88px;
+  }
+
+  .hero__grille {
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(48px, 6vw, 96px);
+  }
+}
+
+/* Cartes catégories : le visuel ressort sur la carte */
+.carte-categorie .visuel--sombre {
+  background: var(--noir);
+}
+
+/* Engagements */
+.engagement {
+  padding: clamp(28px, 3vw, 40px) clamp(24px, 2.4vw, 32px);
+  border: 1px solid var(--bordure);
+  background: var(--carte);
+  color: var(--texte);
+}
+
+.engagement__icone {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  color: var(--or);
+}
+
+.engagement__titre {
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.engagement p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.engagements__mention {
+  margin-top: clamp(32px, 4vw, 48px);
+  font-style: italic;
+}
+
+/* Liste numérotée 01–04 */
+.liste-numerotee {
+  margin: 8px 0 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.liste-numerotee li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  padding-block: 20px;
+  border-top: 1px solid var(--bordure);
+}
+
+.liste-numerotee__num {
+  font-family: var(--police-titre);
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.liste-numerotee__titre {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.liste-numerotee__titre a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Toute la ligne est cliquable (cible tactile confortable) */
+.liste-numerotee__titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.liste-numerotee li:hover .liste-numerotee__titre a,
+.liste-numerotee__titre a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.liste-numerotee p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--texte-doux);
+}
+
+/* Encadré d'appel au contact */
+.cta-encadre {
+  position: relative;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: clamp(44px, 7vw, 88px) clamp(24px, 6vw, 80px);
+  border: 1px solid rgba(223, 172, 106, .5);
+  text-align: center;
+}
+
+/* Filet intérieur décoratif */
+.cta-encadre::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--bordure-sombre);
+  pointer-events: none;
+}
+
+.cta-encadre__icone {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 24px;
+  color: var(--or);
+}
+
+.cta-encadre .accroche {
+  margin: 20px auto 36px;
+}
+
+.groupe-boutons--centre {
+  position: relative;
+  justify-content: center;
 }
 
 /* --------------------------------------------------------------------------
