@@ -1,0 +1,7 @@
+# APRÈS MINUIT — robots.txt
+# Remplacer « www.domaine-a-definir.ci » par le domaine définitif.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.domaine-a-definir.ci/sitemap.xml

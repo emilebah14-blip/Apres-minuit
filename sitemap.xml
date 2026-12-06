@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Remplacer « www.domaine-a-definir.ci » par le domaine définitif.
+     Les fiches produit et les articles (produit.html?id=…, article.html?id=…)
+     pourront être ajoutés ici une fois les contenus définitifs fournis. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.domaine-a-definir.ci/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/univers.html</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/produits.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/conseils.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/faq.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/contact.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.domaine-a-definir.ci/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+</urlset>
