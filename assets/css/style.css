@@ -1492,6 +1492,48 @@ a.reseau:hover {
   justify-content: center;
 }
 
+/* ===== Notre univers ===== */
+.citation {
+  margin-top: 32px;
+  padding-left: 24px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--police-titre);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--titre);
+}
+
+.valeur {
+  padding-top: 28px;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte);
+}
+
+.valeur__num {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--police-titre);
+  font-size: 44px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--or);
+}
+
+.valeur__titre {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.valeur p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.partenaire {
+  border-top: 2px solid var(--accent);
+}
+
 /* --------------------------------------------------------------------------
    8. Préférences de mouvement : toutes les animations sont désactivées
    -------------------------------------------------------------------------- */
