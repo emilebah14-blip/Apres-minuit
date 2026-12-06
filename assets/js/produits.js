@@ -90,6 +90,51 @@
     }).join('');
   }
 
+  /* ------------------------------------------------------------------------
+     Catalogue : filtres par catégorie, sans rechargement
+     ------------------------------------------------------------------------ */
+  function initialiserCatalogue(grille) {
+    var boutons = Array.prototype.slice.call(document.querySelectorAll('[data-filtre]'));
+    var compteur = document.getElementById('catalogue-compteur');
+
+    /** Ne garde qu'une catégorie connue (protège contre un ?cat= fantaisiste). */
+    function categorieValide(id) {
+      return id && AM.categorie(id) ? id : '';
+    }
+
+    function afficher(categorie, majUrl) {
+      var liste = (DATA.produits || []).filter(function (p) {
+        return !categorie || p.categorie === categorie;
+      });
+
+      grille.innerHTML = liste.length
+        ? liste.map(function (p) { return AM.carteProduit(p, { niveau: 3 }); }).join('')
+        : '<p class="liste-vide">Aucun produit dans cette catégorie pour le moment.</p>';
+
+      boutons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-filtre') === categorie));
+      });
+
+      // Compteur annoncé aux lecteurs d'écran (aria-live)
+      if (compteur) {
+        compteur.textContent = liste.length + (liste.length > 1 ? ' produits' : ' produit');
+      }
+
+      if (majUrl) AM.majParametre('cat', categorie);
+    }
+
+    boutons.forEach(function (bouton) {
+      bouton.addEventListener('click', function () {
+        afficher(bouton.getAttribute('data-filtre'), true);
+      });
+    });
+
+    afficher(categorieValide(AM.parametre('cat')), false);
+  }
+
   var vedettes = document.getElementById('produits-vedettes');
   if (vedettes) afficherVedettes(vedettes);
+
+  var catalogue = document.getElementById('catalogue');
+  if (catalogue) initialiserCatalogue(catalogue);
 })();
