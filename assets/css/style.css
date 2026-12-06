@@ -1,0 +1,877 @@
+/* ==========================================================================
+   APRÈS MINUIT — Feuille de styles unique
+   Organisation :
+     1. Variables (design tokens)
+     2. Base et réinitialisation
+     3. Typographie
+     4. Mise en page (conteneur, sections, thèmes)
+     5. Composants communs (boutons, liens, cartes, visuels, grilles)
+     6. En-tête et pied de page
+     7. Pages (accueil, univers, catalogue, fiche, conseils, FAQ, contact, légal)
+     8. Animations et préférences de mouvement
+   Approche mobile-first : les media queries élargissent la mise en page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs de la marque */
+  --noir: #0B0607;
+  --noir-2: #120709;
+  --noir-3: #1A0B0E;
+  --bordeaux: #451018;
+  --rouge: #8B1E2D;
+  --rouge-fonce: #721724;
+  --or: #DFAC6A;
+  --or-clair: #EBC48F;
+  --creme: #F7F1E8;
+  --creme-2: #FFFCF7;
+  --sable: #E9DDCC;
+  --encre: #1C1214;
+  --texte-clair: #D9CFC4;
+  --texte-gris: #5E5955;
+  --gris: #A39C96;
+
+  /* Bordures fines translucides */
+  --bordure-sombre: rgba(223, 172, 106, .2);
+  --bordure-claire: rgba(139, 30, 45, .14);
+
+  /* Typographie */
+  --police-titre: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --police-texte: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-script: "Pinyon Script", "Brush Script MT", cursive;
+  --taille-titre: clamp(38px, 4.4vw, 60px);
+  --taille-titre-page: clamp(44px, 6vw, 84px);
+
+  /* Espacements */
+  --pad-x: clamp(20px, 5vw, 64px);
+  --pad-y: clamp(72px, 9vw, 120px);
+  --largeur-max: 1240px;
+  --hauteur-header: 88px;
+  --hauteur-bouton: 52px;
+
+  /* Animations */
+  --transition: .3s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base et réinitialisation
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--hauteur-header) + 16px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--encre);
+  background: var(--noir);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Focus visible commun : contour net, jamais supprimé */
+:focus-visible {
+  outline: 2px solid var(--accent, var(--or));
+  outline-offset: 3px;
+}
+
+/* Lien d'évitement « Aller au contenu » */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 12px 20px;
+  background: var(--or);
+  color: var(--noir);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Masquage accessible (lu par les lecteurs d'écran) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typographie
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  color: var(--titre, inherit);
+  text-wrap: balance;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.titre-section {
+  font-size: var(--taille-titre);
+}
+
+.titre-page {
+  font-size: var(--taille-titre-page);
+  font-weight: 500;
+}
+
+/* Surtitre / label : majuscules espacées */
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  font-family: var(--police-texte);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.surtitre::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: .7;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.accroche {
+  max-width: 34em;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.65;
+  color: var(--texte-doux);
+}
+
+.texte {
+  color: var(--texte-doux);
+}
+
+.texte p + p {
+  margin-top: 1.1em;
+}
+
+/* Texte provisoire (contenu à fournir par la marque) */
+.a-fournir {
+  font-style: italic;
+  color: var(--texte-doux);
+  opacity: .9;
+}
+
+/* --------------------------------------------------------------------------
+   4. Mise en page
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--largeur-max) + 2 * var(--pad-x));
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.container--etroit {
+  max-width: calc(820px + 2 * var(--pad-x));
+}
+
+.section {
+  padding-block: var(--pad-y);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.section--compacte {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+/* En-tête de section : surtitre + titre + texte, éventuellement un lien à droite */
+.entete-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.entete-section__texte {
+  max-width: 640px;
+}
+
+.entete-section__texte .accroche {
+  margin-top: 20px;
+}
+
+.entete-section--centre {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.entete-section--centre .accroche {
+  margin-inline: auto;
+}
+
+/*
+  Thèmes de section : chaque thème définit ses propres couleurs.
+  Les composants (boutons, liens, bordures) s'appuient sur ces variables
+  et s'adaptent automatiquement au fond sombre ou clair.
+*/
+.theme-noir,
+.theme-noir-2,
+.theme-noir-3,
+.theme-bordeaux {
+  --texte: var(--texte-clair);
+  --texte-doux: var(--texte-clair);
+  --titre: var(--creme);
+  --accent: var(--or);
+  --bordure: var(--bordure-sombre);
+  --carte: var(--noir-3);
+  color-scheme: dark;
+}
+
+.theme-noir { --fond: var(--noir); }
+.theme-noir-2 { --fond: var(--noir-2); }
+.theme-noir-3 { --fond: var(--noir-3); }
+.theme-bordeaux { --fond: var(--bordeaux); --carte: rgba(11, 6, 7, .28); }
+
+.theme-creme,
+.theme-sable,
+.theme-blanc {
+  --texte: var(--encre);
+  --texte-doux: var(--texte-gris);
+  --titre: var(--encre);
+  --accent: var(--rouge);
+  --bordure: var(--bordure-claire);
+  --carte: var(--creme-2);
+  color-scheme: light;
+}
+
+.theme-creme { --fond: var(--creme); }
+.theme-sable { --fond: var(--sable); --texte-doux: #4F4A46; }
+.theme-blanc { --fond: var(--creme-2); }
+
+/* Grille deux colonnes texte / image */
+.split {
+  display: grid;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.split__texte .titre-section {
+  margin-bottom: 28px;
+}
+
+.split__texte .btn {
+  margin-top: 36px;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split--inverse .split__media {
+    order: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Composants communs
+   -------------------------------------------------------------------------- */
+
+/* ----- Boutons : rectangulaires, 52 px, libellés en majuscules ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--hauteur-bouton);
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition), opacity var(--transition);
+}
+
+.btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.btn--or {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--noir);
+}
+
+.btn--or:hover {
+  background: var(--or-clair);
+  border-color: var(--or-clair);
+}
+
+.btn--contour-or {
+  border-color: var(--or);
+  color: var(--or);
+}
+
+.btn--contour-or:hover {
+  background: var(--or);
+  color: var(--noir);
+}
+
+.btn--rouge {
+  background: var(--rouge);
+  border-color: var(--rouge);
+  color: var(--creme-2);
+}
+
+.btn--rouge:hover {
+  background: var(--rouge-fonce);
+  border-color: var(--rouge-fonce);
+}
+
+.btn--contour-rouge {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.btn--contour-rouge:hover {
+  background: var(--rouge);
+  color: var(--creme-2);
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.groupe-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Sur très petit écran, les boutons prennent toute la largeur */
+@media (max-width: 479px) {
+  .groupe-boutons .btn {
+    flex: 1 1 100%;
+  }
+
+  .btn {
+    white-space: normal;
+  }
+}
+
+/* ----- Lien fléché « Découvrir → » ----- */
+.lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.lien-fleche::after {
+  content: "→";
+  font-size: 16px;
+  letter-spacing: 0;
+  transition: transform var(--transition);
+}
+
+.lien-fleche:hover::after {
+  transform: translateX(4px);
+}
+
+.lien-texte {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.lien-texte:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ----- Visuels de remplacement (photo à venir) ----- */
+.visuel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--ratio, 4 / 5);
+  overflow: hidden;
+  background: var(--sable);
+  color: var(--texte-gris);
+}
+
+.visuel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visuel__libelle {
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Motif discret dans les visuels vides */
+.visuel--vide::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(139, 30, 45, .16);
+  pointer-events: none;
+}
+
+/* Variante sombre (sections noires) */
+.visuel--sombre {
+  background: var(--noir-3);
+  color: var(--gris);
+}
+
+.visuel--sombre.visuel--vide::before {
+  border-color: var(--bordure-sombre);
+}
+
+/* Chiffre romain en or (catégories sans photo) */
+.visuel__chiffre {
+  font-family: var(--police-titre);
+  font-size: clamp(64px, 7vw, 96px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--or);
+}
+
+.ratio-5-4 { --ratio: 5 / 4; }
+.ratio-5-6 { --ratio: 5 / 6; }
+.ratio-4-5 { --ratio: 4 / 5; }
+.ratio-16-9 { --ratio: 16 / 9; }
+.ratio-1-1 { --ratio: 1 / 1; }
+
+/* ----- Grilles ----- */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.grille-4 {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 32px);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .grille-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1020px) {
+  .grille-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ----- Carte (produit, catégorie, article) ----- */
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.carte:hover,
+.carte:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px -24px rgba(11, 6, 7, .45);
+}
+
+.carte__corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 24px 20px;
+}
+
+.carte__categorie {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.carte__titre {
+  font-size: clamp(24px, 2.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.carte__texte {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--texte-doux);
+}
+
+.carte__meta {
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+
+.carte__lien {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Toute la carte est cliquable grâce au pseudo-élément du lien principal */
+.carte__lien-principal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.carte__lien-principal:focus-visible {
+  outline: none;
+}
+
+.carte:has(.carte__lien-principal:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ----- Bandeau de page intérieure ----- */
+.bandeau {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 10vw, 136px) clamp(64px, 8vw, 104px);
+  background: var(--fond);
+  color: var(--texte);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.bandeau .accroche {
+  margin-top: 24px;
+}
+
+.bandeau__motif {
+  position: absolute;
+  top: 50%;
+  right: -120px;
+  width: min(520px, 80vw);
+  color: var(--or);
+  opacity: .12;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ----- Fil d'Ariane ----- */
+.fil-ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+
+.fil-ariane li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fil-ariane li + li::before {
+  content: "/";
+  opacity: .5;
+}
+
+.fil-ariane a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.fil-ariane [aria-current] {
+  color: var(--texte);
+}
+
+/* ----- Mentions / notes ----- */
+.mention {
+  max-width: 60em;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--texte-doux);
+}
+
+.mention--centre {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ----- Encadré (précautions, informations) ----- */
+.encadre {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--bordure);
+  border-left: 3px solid var(--accent);
+  background: var(--carte);
+}
+
+.encadre__titre {
+  margin-bottom: 12px;
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ----- Filtres (catalogue, conseils) ----- */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.filtres__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtre {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--bordure);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--texte);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filtre:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filtre[aria-pressed="true"] {
+  background: var(--rouge);
+  border-color: var(--rouge);
+  color: var(--creme-2);
+}
+
+.filtres__compteur {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--texte-doux);
+}
+
+/* Message quand une liste est vide ou indisponible */
+.liste-vide {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  border: 1px dashed var(--bordure);
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+/* ----- Apparition au défilement -----
+   L'état masqué n'est appliqué que si JavaScript est actif (classe .js sur <html>),
+   pour que le contenu reste visible sans script. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.js .reveal.est-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Décalage progressif des éléments d'une même grille */
+.js .reveal[data-delai="1"] { transition-delay: .08s; }
+.js .reveal[data-delai="2"] { transition-delay: .16s; }
+.js .reveal[data-delai="3"] { transition-delay: .24s; }
+
+/* ----- Spinner (bouton d'envoi) ----- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rotation .8s linear infinite;
+}
+
+@keyframes rotation {
+  to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   8. Préférences de mouvement : toutes les animations sont désactivées
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .carte:hover,
+  .carte:focus-within {
+    transform: none;
+  }
+
+  /* Le spinner reste lisible sans rotation */
+  .spinner {
+    border-right-color: currentColor;
+    opacity: .6;
+  }
+}
