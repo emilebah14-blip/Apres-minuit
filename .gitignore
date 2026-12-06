@@ -1,0 +1,12 @@
+# Dépendances
+node_modules/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Journaux
+*.log
+
+# Messages reçus par le serveur de test (données locales)
+server/messages.json
