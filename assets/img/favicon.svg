@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Pastille du logo APRÈS MINUIT : lune en or sur fond noir -->
+  <circle cx="32" cy="32" r="30" fill="#0B0607" stroke="#DFAC6A" stroke-width="2"/>
+  <path d="M45 36.3A14 14 0 1 1 28.6 20a10.9 10.9 0 0 0 16.4 16.3z" fill="none" stroke="#DFAC6A" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M39.2 18.6l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#DFAC6A"/>
+</svg>
