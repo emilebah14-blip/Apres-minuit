@@ -74,7 +74,7 @@
     }
 
     conteneur.innerHTML =
-      AM.visuelProduit(produit, { prioritaire: true }) +
+      AM.visuelProduit(produit, { prioritaire: true, sizes: '(min-width: 900px) 45vw, 90vw' }) +
       (images.length > 1
         ? '<div class="galerie__miniatures" role="group" aria-label="Photos du produit">' +
             images.map(function (img, index) {

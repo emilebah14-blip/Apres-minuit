@@ -34,7 +34,9 @@
     if (image) {
       return (
         '<div class="visuel ' + classeRatio + '">' +
-          '<img src="' + e(image.src) + '" alt="' + e(image.alt || produit.nom) + '"' +
+          '<img src="' + e(image.src) + '"' +
+          (image.srcset ? ' srcset="' + e(image.srcset) + '" sizes="' + e(opts.sizes || '(min-width: 1020px) 25vw, (min-width: 600px) 45vw, 90vw') + '"' : '') +
+          ' alt="' + e(image.alt || produit.nom) + '"' +
           ' width="' + (image.largeur || 800) + '" height="' + (image.hauteur || 1000) + '"' +
           (opts.prioritaire ? '' : ' loading="lazy"') + ' decoding="async">' +
         '</div>'

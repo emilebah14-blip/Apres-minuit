@@ -42,7 +42,8 @@ apres-minuit/
 │   │   ├── conseils.js     # Liste des conseils et page article
 │   │   ├── faq.js          # Accordéon accessible
 │   │   └── contact.js      # Validation et envoi du formulaire
-│   └── img/                # favicon.svg, og-image.jpg (image de partage)
+│   └── img/                # logo/, illustrations/ (320w/640w + illustrations.json),
+│                           # favicon.svg, og-image.jpg (image de partage)
 ├── server/
 │   ├── server.js           # Serveur de test
 │   └── messages.json       # Créé automatiquement, ignoré par Git
@@ -150,11 +151,17 @@ recherche sur `[` dans le projet les liste tous.
 
 ## Contenus à fournir par la marque
 
-- [ ] Logo définitif (SVG) et favicon, si différents de la pastille lune actuelle
-- [ ] Photos : hero (5/4), présentation (5/6), conseils, catégories (4/5), produits (4/5,
-      plusieurs vues par produit), articles (16/9)
+- [x] Logo (PNG) : intégré dans la pastille de l'en-tête et du pied de page
+- [ ] Logo en SVG (plus net aux petites tailles) et favicon dérivé du logo
+- [x] Photos de la maquette : hero, « La marque », « Conseils », catégories Infusions et
+      Boissons, produits « Infusion Rose » et « Flacon aux racines »
+- [ ] Photos restantes : catégories Huiles et Miels (4/5), autres produits (4/5, plusieurs
+      vues par produit), pages Notre univers, articles (16/9)
+- [ ] Photos en plus haute définition (les illustrations actuelles font 640 px de large au
+      maximum, un peu juste pour les écrans haute densité)
 - [ ] Nom, descriptions courte et longue, composition, origine, conseils d'utilisation et
-      précautions de chaque produit (12 emplacements prévus, 3 par catégorie)
+      précautions de chaque produit (12 emplacements prévus, 3 par catégorie ; seuls
+      « Infusion Rose » et « Flacon aux racines » ont déjà un nom)
 - [ ] Liste réelle des produits et choix des 3 produits mis en avant sur l'accueil
 - [ ] Coordonnées : téléphone, e-mail, adresse, horaires, numéro WhatsApp
 - [ ] Liens des réseaux sociaux (Instagram, Facebook, TikTok)

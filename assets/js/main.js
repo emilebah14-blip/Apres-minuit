@@ -87,7 +87,12 @@
   function markupLogo() {
     return (
       '<a class="logo" href="index.html" aria-label="APRÈS MINUIT — retour à l\'accueil">' +
-        '<span class="logo__pastille" aria-hidden="true">' + AM.icones.lune + '</span>' +
+        '<span class="logo__pastille" aria-hidden="true">' +
+          // Logo de la marque ; à défaut, la lune dessinée en SVG
+          ((DATA.site || {}).logo
+            ? '<img src="' + AM.echapper(DATA.site.logo) + '" alt="" width="46" height="46" decoding="async">'
+            : AM.icones.lune) +
+        '</span>' +
         '<span class="logo__texte" aria-hidden="true">' +
           '<span class="logo__apres">APRÈS</span>' +
           '<span class="logo__minuit">minuit</span>' +

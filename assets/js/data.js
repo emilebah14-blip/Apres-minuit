@@ -24,7 +24,9 @@ window.AM_DATA = {
     slogan: 'Bien-être naturel · Côte d\'Ivoire',
     phraseMarque: 'Infusions, huiles, miels et boissons inspirés par la nature ivoirienne, pour prendre soin de soi en toute sérénité.',
     // URL publique du site (à remplacer au moment de la mise en ligne)
-    url: 'https://www.domaine-a-definir.ci'
+    url: 'https://www.domaine-a-definir.ci',
+    // Logo affiché dans la pastille ronde de l'en-tête et du pied de page
+    logo: 'assets/img/logo/apres-minuit-logo.webp'
   },
 
   /* ----- Coordonnées (page Contact, pied de page) ----- */
@@ -92,13 +94,13 @@ window.AM_DATA = {
       origine: null,
       conseils: null,                    // conseils d'utilisation
       precautions: null,                 // sinon precautionsGenerales
-      images: [],                        // [{ src: 'assets/img/produits/x.jpg', alt: '…', largeur: 800, hauteur: 1000 }]
+      images: [],                        // [{ src, srcset (facultatif), alt, largeur, hauteur }]
       misEnAvant: false                  // true = affiché sur l'accueil
     }
     Aucun prix : le site sert uniquement à la découverte.
   */
   produits: [
-    { id: 'infusion-01', categorie: 'infusions', nom: '[Nom de l\'infusion 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: true },
+    { id: 'infusion-01', categorie: 'infusions', nom: 'Infusion Rose', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [{ src: 'assets/img/illustrations/ill-03-infusion-rose-640.webp', srcset: 'assets/img/illustrations/ill-03-infusion-rose-320.webp 320w, assets/img/illustrations/ill-03-infusion-rose-640.webp 640w', alt: 'Coffret d\'infusion APRÈS MINUIT « Rose », sachets de fleurs séchées et pétales roses sur un tapis clair.', largeur: 632, hauteur: 832 }], misEnAvant: true },
     { id: 'infusion-02', categorie: 'infusions', nom: '[Nom de l\'infusion 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
     { id: 'infusion-03', categorie: 'infusions', nom: '[Nom de l\'infusion 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
     { id: 'huile-01', categorie: 'huiles', nom: '[Nom de l\'huile 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: true },
@@ -107,7 +109,7 @@ window.AM_DATA = {
     { id: 'miel-01', categorie: 'miels', nom: '[Nom du miel 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: true },
     { id: 'miel-02', categorie: 'miels', nom: '[Nom du miel 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
     { id: 'miel-03', categorie: 'miels', nom: '[Nom du miel 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
-    { id: 'boisson-01', categorie: 'boissons', nom: '[Nom de la boisson 01]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
+    { id: 'boisson-01', categorie: 'boissons', nom: 'Flacon aux racines', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [{ src: 'assets/img/illustrations/ill-05-flacon-aux-racines-640.webp', srcset: 'assets/img/illustrations/ill-05-flacon-aux-racines-320.webp 320w, assets/img/illustrations/ill-05-flacon-aux-racines-640.webp 640w', alt: 'Flacon garni de racines et de raisins, vu de dessus sur une planche en bois entourée de raisins et de feuillage.', largeur: 644, hauteur: 840 }], misEnAvant: false },
     { id: 'boisson-02', categorie: 'boissons', nom: '[Nom de la boisson 02]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false },
     { id: 'boisson-03', categorie: 'boissons', nom: '[Nom de la boisson 03]', descriptionCourte: null, descriptionLongue: null, composition: null, origine: null, conseils: null, precautions: null, images: [], misEnAvant: false }
   ],
