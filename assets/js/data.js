@@ -257,5 +257,50 @@ window.AM_DATA = {
       precautions: 'Une infusion froide se conserve au réfrigérateur et se consomme rapidement, dans les 24 heures.',
       lies: ['reussir-son-infusion', 'rituel-du-soir']
     }
+  ],
+
+  /*
+    ----- FAQ -----
+    Questions regroupées par thème. Une réponse peut proposer un lien :
+    { q: 'Question ?', r: 'Réponse.', lien: { texte: 'Libellé', url: 'page.html' } }
+  */
+  faq: [
+    {
+      id: 'produits',
+      theme: 'Produits',
+      questions: [
+        { q: 'Que contiennent vos produits ?', r: 'Nos produits sont élaborés à partir d\'ingrédients d\'origine naturelle. La composition de chacun est indiquée sur sa fiche produit et sur son emballage.', lien: { texte: 'Voir le catalogue', url: 'produits.html' } },
+        { q: 'Comment utiliser vos produits ?', r: 'Chaque fiche produit comporte des conseils d\'utilisation. Notre rubrique Conseils propose aussi des repères pour préparer une infusion ou conserver un miel.', lien: { texte: 'Lire nos conseils', url: 'conseils.html' } },
+        { q: 'Vos produits conviennent-ils à tout le monde ?', r: 'Certaines précautions peuvent s\'appliquer, notamment en cas de grossesse, d\'allaitement, de traitement médical ou d\'allergie. Consultez la rubrique « Précautions » de chaque fiche et, en cas de doute, demandez l\'avis d\'un professionnel de santé.' },
+        { q: 'Où vos produits sont-ils préparés ?', r: '[À communiquer]' }
+      ]
+    },
+    {
+      id: 'commande',
+      theme: 'Commande & informations',
+      questions: [
+        { q: 'Puis-je acheter vos produits sur le site ?', r: 'Non. Ce site est un catalogue de découverte : il ne propose ni prix, ni panier, ni paiement en ligne. Pour toute demande, contactez-nous via le formulaire ou WhatsApp.', lien: { texte: 'Nous contacter', url: 'contact.html' } },
+        { q: 'Comment obtenir des informations sur un produit ?', r: 'Depuis une fiche produit, cliquez sur « Demander des informations » : le formulaire de contact s\'ouvre avec le produit déjà indiqué.' },
+        { q: 'Où trouver vos produits ?', r: '[Points de vente à communiquer]' }
+      ]
+    },
+    {
+      id: 'livraison',
+      theme: 'Livraison',
+      questions: [
+        { q: 'Proposez-vous la livraison ?', r: '[Modalités de livraison à communiquer]' },
+        { q: 'Dans quelles zones livrez-vous ?', r: '[Zones de livraison à communiquer]' },
+        { q: 'Quels sont les délais ?', r: '[Délais à communiquer]' }
+      ]
+    },
+    {
+      id: 'marque',
+      theme: 'Marque',
+      questions: [
+        { q: 'Qui se cache derrière APRÈS MINUIT ?', r: 'APRÈS MINUIT est une marque ivoirienne de bien-être naturel. [Présentation de l\'équipe à fournir]', lien: { texte: 'Découvrir notre univers', url: 'univers.html' } },
+        { q: 'Vos engagements sont-ils certifiés ?', r: 'Nos engagements (naturalité, authenticité, savoir-faire, bien-être) décrivent notre démarche ; ils ne constituent ni des certifications ni des garanties officielles.' },
+        { q: 'Proposez-vous des partenariats ?', r: 'Oui, nous étudions volontiers les propositions de partenariat et de distribution. Choisissez le sujet « Partenariat » dans le formulaire de contact.', lien: { texte: 'Proposer un partenariat', url: 'contact.html' } }
+      ]
+    }
   ]
 };
