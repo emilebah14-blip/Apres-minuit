@@ -2161,6 +2161,17 @@ select.champ__saisie {
   margin-bottom: 8px;
 }
 
+/* ===== Page 404 ===== */
+.bandeau--erreur {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.bandeau__actions {
+  margin-top: 36px;
+}
+
 /* --------------------------------------------------------------------------
    8. Préférences de mouvement : toutes les animations sont désactivées
    -------------------------------------------------------------------------- */
